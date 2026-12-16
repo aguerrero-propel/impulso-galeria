@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Impulso — Dashboard Q2 2026</title>
+<title>Impulso Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -145,31 +145,48 @@
   /* Chart box */
   .chart-box { background: var(--gris); border-radius: 8px; padding: 14px 16px; }
   .chart-box h4 { font-size: 10px; font-weight: 600; color: var(--texto-suave); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+ .rank-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.rank-row{display:grid;grid-template-columns:18px 1fr auto;gap:7px;align-items:center;padding:10px 0;border-bottom:1px solid #e5e5e5;font-size:11px}.rank-row:last-child{border:0}.rank-row strong{font-weight:500}.rank-row small{display:block;font-size:9px;color:#888;margin-top:4px}.rank-row b,.rank-n{color:var(--naranja)}.overview-note{font-size:10px;color:#777;line-height:1.5}.rank-grid .chart-box{margin:0}.card-insight{font-size:10px;color:#555;font-style:normal}.card-title{font-size:10px}.section#overview .kpi{flex:1;min-width:125px;padding:16px}.section#overview .kpi-val{font-size:25px}@media(max-width:700px){.rank-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.rank-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+.general-ranking {grid-column:1/-1;}
+.top-visual-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.top-visual {background:white;border:1px solid var(--borde);border-radius:8px;overflow:hidden;}
+.top-art {position:relative;aspect-ratio:1/1;background:#f0f0ee;}
+.top-art img {width:100%;height:100%;object-fit:contain;display:block;}
+.top-art span {position:absolute;top:8px;left:8px;background:var(--naranja);color:white;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:700;}
+.top-info {padding:12px;display:flex;flex-direction:column;gap:5px;}
+.top-info strong {font-size:12px;line-height:1.4;min-height:34px;}
+.top-info small {font-size:10px;color:var(--texto-suave);}
+.top-views {font-size:20px;color:var(--naranja);font-weight:500;}
+.top-info .bar-track {height:6px;}
+@media(max-width:600px){.rank-grid{grid-template-columns:1fr;}.top-visual-grid{gap:6px;}.top-info{padding:7px;}.top-info strong{font-size:10px;min-height:56px;}.top-views{font-size:16px;}}
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Impulso — Dashboard Q2 2026</h1>
+  <h1>Impulso Dashboard</h1>
   <span id="lastUpdated">Cargando...</span>
 </header>
 
 <div class="tabs">
-  <div class="tab active"  onclick="showTab('metricas',this)">Métricas Q2</div>
+  <div class="tab active" onclick="showTab('overview',this)">Overview 2026</div>
   <div class="tab"         onclick="showTab('li-propel',this)">LinkedIn Propel</div>
   <div class="tab"         onclick="showTab('instagram',this)">Instagram</div>
   <div class="tab"         onclick="showTab('claudia',this)">Clau LinkedIn</div>
   <div class="tab"         onclick="showTab('mafe',this)">Mafe LinkedIn</div>
+  <div class="tab" onclick="showTab('metricas',this)">Métricas Q2 2026</div>
 </div>
 
 
+<div id="overview" class="section active"><div class="sec-label">Resultados 2026</div><div class="summary"><div class="kpi"><div class="kpi-val">46.5%</div><div class="kpi-lbl">Open rate promedio</div></div><div class="kpi"><div class="kpi-val">12,562</div><div class="kpi-lbl">Vistas totales</div></div><div class="kpi"><div class="kpi-val">8.3%</div><div class="kpi-lbl">Engagement promedio</div></div></div><div class="sec-title">Top 3 blogs por vistas</div><div class="rank-grid"><div class="chart-box general-ranking"><h4>General</h4><div class="top-visual-grid"><article class="top-visual"><div class="top-art"><img src="https://aguerrero-propel.github.io/impulso-galeria/duelo.jpg" alt="Gráfica de El duelo de crecer como líder" loading="lazy"><span>#1</span></div><div class="top-info"><strong>El duelo de crecer como líder</strong><small>Mafe · OR 46.1%</small><div class="top-views">924 <small>vistas</small></div><div class="bar-track"><div class="bar-fill" style="width:100.0%"></div></div></div></article><article class="top-visual"><div class="top-art"><img src="https://aguerrero-propel.github.io/impulso-galeria/ia-14.jpg" alt="Gráfica de IA 14 : Mafe 0" loading="lazy"><span>#2</span></div><div class="top-info"><strong>IA 14 : Mafe 0</strong><small>Mafe · OR 43.5%</small><div class="top-views">838 <small>vistas</small></div><div class="bar-track"><div class="bar-fill" style="width:90.7%"></div></div></div></article><article class="top-visual"><div class="top-art"><img src="https://aguerrero-propel.github.io/impulso-galeria/introvertida.jpg" alt="Gráfica de Ser introvertida no me obliga a esconderme" loading="lazy"><span>#3</span></div><div class="top-info"><strong>Ser introvertida no me obliga a esconderme</strong><small>Clau · OR 40.4%</small><div class="top-views">822 <small>vistas</small></div><div class="bar-track"><div class="bar-fill" style="width:89.0%"></div></div></div></article></div></div><div class="chart-box"><h4>Clau</h4><div class="rank-row"><span class="rank-n">1</span><div><strong>Ser introvertida no me obliga a esconderme</strong><small>Clau · OR 40.4%</small></div><b>822</b></div><div class="rank-row"><span class="rank-n">2</span><div><strong>Liderar con Intención</strong><small>Clau · OR 64.3%</small></div><b>816</b></div><div class="rank-row"><span class="rank-n">3</span><div><strong>El mito de la meta</strong><small>Clau · OR 41.4%</small></div><b>812</b></div></div><div class="chart-box"><h4>Mafe</h4><div class="rank-row"><span class="rank-n">1</span><div><strong>El duelo de crecer como líder</strong><small>Mafe · OR 46.1%</small></div><b>924</b></div><div class="rank-row"><span class="rank-n">2</span><div><strong>IA 14 : Mafe 0</strong><small>Mafe · OR 43.5%</small></div><b>838</b></div><div class="rank-row"><span class="rank-n">3</span><div><strong>Cuando ayudar abruma</strong><small>Mafe · OR 41.3%</small></div><b>712</b></div></div></div><div class="sec-title">3 aprendizajes</div><div class="q3-grid"><div class="q3-card"><div class="q3-num">01</div><div class="q3-title">Un mismo blog puede tener una segunda vida</div><div class="q3-body">El refuerzo de El arte de restar generó casi 6 veces más clics en LinkedIn que su publicación original (81 vs. 14), incluso con menos impresiones. No necesitamos generar más contenido, sino aprovechar mejor el que ya tenemos, probando distintos ángulos de comunicación.</div></div><div class="q3-card"><div class="q3-num">02</div><div class="q3-title">Los dilemas de liderazgo atraen</div><div class="q3-body">El duelo de crecer como líder lidera con 924 vistas; la introversión de Clau alcanza 822.</div></div><div class="q3-card"><div class="q3-num">03</div><div class="q3-title">Los blogs más leídos no siempre captan más suscriptores</div><div class="q3-body">IA 14 : Mafe 0 logró 838 vistas y ningún nuevo suscriptor; Liderar con intención logró 816 vistas y 11 suscriptores. Alcance y conversión requieren estrategias distintas.</div></div></div><div class="sec-title">¿Qué debemos aplicar en 2027?</div><div class="q3-grid"><div class="q3-card"><div class="q3-num">01</div><div class="q3-title">Amplificar</div><div class="q3-body">Promocionar cada blog con distintos ángulos, no una sola vez.</div></div><div class="q3-card"><div class="q3-num">02</div><div class="q3-title">Conectar</div><div class="q3-body">Escribir sobre dilemas reales del liderazgo.</div></div><div class="q3-card"><div class="q3-num">03</div><div class="q3-title">Diferenciar</div><div class="q3-body">Abordar la IA desde las experiencias, errores y aprendizajes de las fundadoras.</div></div></div></div>
 <!-- ───── MÉTRICAS + ESTRATEGIAS ───── -->
-<div id="metricas" class="section active">
+<div id="metricas" class="section">
 
   <!-- GRÁFICA SUSCRIPTORES -->
   <div class="chart-box" style="margin-bottom:16px; position:relative;">
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:12px;">
-      <h4 style="margin:0;">Crecimiento de suscriptores</h4>
+      <h4 style="margin:0;">Crecimiento de suscriptores (serie histórica / actualización en vivo)</h4>
       <span id="subsCounter" style="font-size:11px; font-weight:600; color:var(--naranja);">809 / 1,000 — <span style="color:var(--texto-suave); font-weight:400;">faltan 191</span></span>
     </div>
     <canvas id="subsChart" style="width:100%; height:220px;"></canvas>
@@ -380,6 +397,14 @@ var posts = {
   ]
 };
 
+function actionable(p, channel) {
+ var a=p.m[0], b=p.m[1], c=p.m[2];
+ if(channel==='li'){var rate=100*b/a; return b+' clics · '+rate.toFixed(1)+'% clics/impresiones. '+(rate>=10?'Reutilizar el enfoque y probar una segunda difusión.':rate>=4?'Mantener el tema; probar un CTA más visible.':'Probar un gancho más específico y un CTA directo.');}
+ if(channel==='ig'){return a+' de alcance · '+c+' guardados. '+(c>=4?'Reutilizar la idea en un carrusel práctico.':c===0?'Añadir una herramienta o pregunta que invite a guardar.':'Probar un cierre que invite a guardar o compartir.');}
+ return c+' interacciones · '+b+' comentarios. '+(c>=100?'Reutilizar la historia en primera persona y responder a la conversación.':b>=8?'Cerrar con una pregunta concreta para ampliar la conversación.':'Probar una apertura con una experiencia específica y una pregunta final.');
+}
+Object.keys(posts).forEach(function(channel){posts[channel].forEach(function(p){p.insight=actionable(p,channel);});});
+
 function card(p) {
   var icon = p.tag === 'pli' ? LI_SVG : IG_SVG;
   var insight = p.insight ? '<div class="card-insight">💡 ' + p.insight + '</div>' : '';
@@ -432,6 +457,7 @@ function showTab(id, el) {
   document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
   document.getElementById(id).classList.add('active');
   el.classList.add('active');
+  if(id==='metricas' && typeof drawChart==='function') drawChart();
 }
 
 // ── SUBSCRIBER GROWTH CHART — live from Google Sheets ───
